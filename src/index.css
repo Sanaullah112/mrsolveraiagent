@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-navy-50 text-slate-800 antialiased; }
+  h1, h2, h3 { @apply text-navy-900; }
+}
+@layer components {
+  .card { @apply rounded-2xl border border-navy-100 bg-white shadow-sm; }
+  .label { @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-navy-700; }
+  .input { @apply w-full rounded-lg border border-navy-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-100 disabled:bg-navy-50; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand-500 text-white hover:bg-brand-600; }
+  .btn-navy { @apply btn bg-navy-800 text-white hover:bg-navy-700; }
+  .btn-ghost { @apply btn border border-navy-200 bg-white text-navy-800 hover:bg-navy-50; }
+  .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+  .btn-sm { @apply px-2.5 py-1 text-xs; }
+  .th { @apply whitespace-nowrap px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-navy-700; }
+  .td { @apply whitespace-nowrap px-3 py-2.5 text-sm; }
+}
