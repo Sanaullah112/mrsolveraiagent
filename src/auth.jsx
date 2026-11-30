@@ -20,7 +20,11 @@ export function AuthProvider({ children }) {
     localStorage.setItem('ms_token', r.token);
     setUser(r.user);
   }
+  function updateSession(token, nextUser) {
+    localStorage.setItem('ms_token', token);
+    setUser(nextUser);
+  }
   function logout() { localStorage.removeItem('ms_token'); setUser(null); }
 
-  return <Ctx.Provider value={{ user, ready, login, logout }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ user, ready, login, logout, updateSession }}>{children}</Ctx.Provider>;
 }

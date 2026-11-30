@@ -28,6 +28,26 @@ function Password() {
   );
 }
 
+function Email() {
+  const toast = useToast(); const { user, updateSession } = useAuth();
+  const [v, setV] = useState({ current: '', email: user.email });
+  const save = async e => {
+    e.preventDefault();
+    try {
+      const result = await api('/auth/email', { method: 'POST', body: v });
+      updateSession(result.token, result.user);
+      setV({ current: '', email: result.user.email });
+      toast('Email changed');
+    } catch (x) { toast(x.message, 'err'); }
+  };
+  return (
+    <form onSubmit={save} className="card space-y-3 p-5"><h3 className="font-bold">Change my email</h3>
+      <Field label="New email"><input type="email" className="input" value={v.email} onChange={e => setV({ ...v, email: e.target.value })} required /></Field>
+      <Field label="Current password"><input type="password" className="input" value={v.current} onChange={e => setV({ ...v, current: e.target.value })} required /></Field>
+      <button className="btn-navy">Update email</button></form>
+  );
+}
+
 function Users() {
   const toast = useToast(); const { user } = useAuth();
   const { data, loading, reload } = useLoad(() => api('/auth/users'), []);
@@ -73,6 +93,7 @@ export default function SettingsPage() {
               <span className={`flex items-center gap-1 font-semibold ${ok ? 'text-emerald-700' : 'text-red-600'}`}>{ok ? <CheckCircle2 size={16} /> : <XCircle size={16} />}{ok ? 'Configured' : 'Not configured'}</span></li>))}</ul>
           <p className="mt-3 text-xs text-slate-500">API keys and passwords live only in the backend <code>.env</code> file. They are never shown here or stored in the browser.</p></div>
         <Password />
+        <Email />
         {admin && <Users />}
         {admin && <div className="lg:col-span-2"><Audit /></div>}
       </div>
