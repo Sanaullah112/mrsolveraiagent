@@ -23,4 +23,4 @@ cd frontend && npm install && npm run build      # creates frontend/dist
 cd ../backend && npm start                       # Express serves /api and the built frontend
 ```
 The backend serves `../frontend/dist` automatically. Put Nginx with HTTPS in front (see the backend README).
-If the API is on a different domain, set `VITE_API_URL` before building.
+If the API is on a different domain, set `VITE_API_URL` to its base URL before building (for example, your Render backend URL). Configure `CORS_ORIGIN` on the backend to include the deployed frontend's origin. Email provider credentials belong in the backend host's environment, not in Vercel's frontend environment.
