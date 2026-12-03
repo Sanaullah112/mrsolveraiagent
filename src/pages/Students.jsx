@@ -8,7 +8,7 @@ import { Badge, Empty, ErrorBox, Field, Modal, PageHeader, Pager, Spinner, useDe
 
 const BLANK = { sid: '', name: '', guardian: '', phone: '', whatsapp: '', email: '', course: '', batch: '', section: '', admissionDate: '', consent: false, status: 'active' };
 const COURSES = [
-  'Web Development', 'AI(Artificial Intelligence)', 'DIT', 'CIT', 'FIT', 'Microsoft Office',
+  'Teacher', 'Web Development', 'AI(Artificial Intelligence)', 'DIT', 'CIT', 'FIT', 'Microsoft Office',
   'Software Development', 'App Development', 'Graphic Designing', 'Cybersecurity',
   'English Basic', 'English Advanced', 'Saafety', 'Academic Coaching', 'E-Commerce',
   'Digital Marketing', 'YouTube Animation',
